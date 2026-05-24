@@ -159,7 +159,10 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-after_migrate = "office_customizations.office_customisation.setup.seed_sop_options.run"
+after_migrate = [
+	"office_customizations.office_customisation.setup.seed_sop_options.run",
+	"office_customizations.office_customisation.setup.seed_sop_workspace.run",
+]
 
 scheduler_events = {
 	"cron": {
