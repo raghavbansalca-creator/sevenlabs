@@ -1,14 +1,21 @@
 """
-Server-side enforcement: every Task must have an end date and at least one assignee.
+Server-side enforcement: every Task must have at least one assignee.
 
-Two pieces:
-  1. Property Setter — makes `exp_end_date` a required field on the Task form
-     (covers /app/task/new and any form-driven path).
-  2. Client Script — on `before_save`, blocks save if the doc has no assignee
-     in __onload.assignments (covers the standard Frappe form too).
+NOTE (2026-05-24, Raghav): The original v1 also created a Property Setter
+`Task.exp_end_date.reqd = 1`. That setter was REMOVED because it blocked
+inline status-pill saves on legacy tasks that don't have an end date —
+the assignee couldn't change Open → Working without first filling the end
+date. The "+ Add Task" modals on /my-tasks, /master-task-board, and
+project-task-board still enforce end date at the UI layer for new tasks,
+so the server-side reqd was redundant. If the setter ever comes back via
+a stray fixture, run `_patch_remove_exp_end_date_reqd_v1.run()` to drop it.
 
-API-driven creates (e.g. the Telegram bot) bypass the Client Script. The bot
-fix in Layer 3 enforces assignee at that layer.
+What remains:
+  - Client Script — on `before_save`, blocks save if the doc has no
+    assignee in __onload.assignments (covers /app/task/new).
+
+API-driven creates (e.g. the Telegram bot) bypass the Client Script. The
+`task_events.after_insert` hook auto-assigns the creator as a backstop.
 
 Run via:
   docker exec erpnext-slv-backend-1 bench --site frontend execute \
@@ -39,33 +46,18 @@ CLIENT_SCRIPT_BODY = """frappe.ui.form.on('Task', {
 
 
 def run():
-    # ─── 1. Property Setter: make exp_end_date required ─────────────────
+    # ─── 1. Property Setter exp_end_date.reqd is INTENTIONALLY NOT RECREATED ──
+    # Drop any leftover so this script is genuinely corrective.
     existing_ps = frappe.db.get_value(
         "Property Setter",
         {"doc_type": "Task", "field_name": "exp_end_date", "property": "reqd"},
         "name",
     )
     if existing_ps:
-        ps = frappe.get_doc("Property Setter", existing_ps)
-        if str(ps.value) != "1":
-            ps.value = "1"
-            ps.save(ignore_permissions=True)
-            print(f"  Property Setter updated: exp_end_date.reqd = 1")
-        else:
-            print(f"  Property Setter already set: exp_end_date.reqd = 1")
+        frappe.delete_doc("Property Setter", existing_ps, ignore_permissions=True)
+        print(f"  Property Setter deleted: {existing_ps} (was blocking inline saves)")
     else:
-        ps = frappe.get_doc({
-            "doctype": "Property Setter",
-            "doctype_or_field": "DocField",
-            "doc_type": "Task",
-            "field_name": "exp_end_date",
-            "property": "reqd",
-            "property_type": "Check",
-            "value": "1",
-        })
-        ps.flags.ignore_permissions = True
-        ps.insert()
-        print(f"  Property Setter created: exp_end_date.reqd = 1")
+        print(f"  Property Setter exp_end_date.reqd already absent — good")
 
     # ─── 2. Client Script: block save if no assignee ────────────────────
     if frappe.db.exists("Client Script", CLIENT_SCRIPT_NAME):
