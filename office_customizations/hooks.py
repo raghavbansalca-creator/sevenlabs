@@ -11,6 +11,9 @@ fixtures = [
 	{"dt": "Client Script",   "filters": [["module", "=", "Office customisation"]]},
 	{"dt": "Server Script",   "filters": [["module", "=", "Office customisation"]]},
 	{"dt": "Web Page",        "filters": [["module", "=", "Office customisation"]]},
+	# Custom DocPerm has no module field — filter by parent doctype.
+	# Currently customized: User (open read for task-assignment), Comment (so non-admins can post + read task comments).
+	{"dt": "Custom DocPerm",  "filters": [["parent", "in", ["User", "Comment"]]]},
 ]
 
 # Auto-clear old notification logs (keep 90 days)
