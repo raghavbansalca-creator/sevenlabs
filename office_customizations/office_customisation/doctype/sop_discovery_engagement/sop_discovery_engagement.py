@@ -26,10 +26,20 @@ def _bridge_url() -> str:
     return frappe.conf.get("sop_tool_url") or "http://host.docker.internal:8090"
 
 
+def _bridge_token() -> str:
+    """Shared secret used by the bridge to gate requests (Hetzner production).
+    Returns empty string on local dev where the bridge has no auth configured."""
+    return frappe.conf.get("sop_tool_token") or ""
+
+
 def _post_bridge(path: str, payload: dict, timeout: int = 540) -> dict:
     url = _bridge_url().rstrip("/") + path
+    headers = {}
+    token = _bridge_token()
+    if token:
+        headers["X-SLV-Token"] = token
     try:
-        r = requests.post(url, json=payload, timeout=timeout)
+        r = requests.post(url, json=payload, timeout=timeout, headers=headers)
     except requests.RequestException as e:
         frappe.throw(f"Bridge unreachable at {url}: {e}")
     if r.status_code >= 400:
