@@ -5,6 +5,13 @@ app_description = "OC"
 app_email = "raghavbansalca@gmail.com"
 app_license = "mit"
 
+# Logo for /desk app picker + /apps screen.
+# Without this, frappe v16's boot.app_data defaults app_logo_url to an ARRAY
+# wrapping the frappe logo — and the tile renderer silently skips array values,
+# so the Office customisation tile never appears on /desk. Setting this hook as
+# a STRING is what makes the tile show. See frappe-learnings #15.
+app_logo_url = "/assets/office_customizations/images/slv_logo.svg"
+
 fixtures = [
 	{"dt": "Custom Field",    "filters": [["module", "=", "Office customisation"]]},
 	{"dt": "Property Setter", "filters": [["module", "=", "Office customisation"]]},
@@ -27,15 +34,14 @@ default_log_clearing_doctypes = {
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "office_customizations",
-# 		"logo": "/assets/office_customizations/logo.png",
-# 		"title": "Office customisation",
-# 		"route": "/office_customizations",
-# 		"has_permission": "office_customizations.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "office_customizations",
+		"logo": "/assets/office_customizations/images/slv_logo.svg",
+		"title": "Office customisation",
+		"route": "/app/slv-sop-discovery",
+	}
+]
 
 # Includes in <head>
 # ------------------
