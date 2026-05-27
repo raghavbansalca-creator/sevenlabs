@@ -150,6 +150,11 @@ def _ensure_desktop_icon() -> bool:
         # Delete + recreate to avoid stale field issues
         frappe.delete_doc("Desktop Icon", name, force=True, ignore_permissions=True)
 
+    # Canonical pattern from frappe-learnings #15 (Cona / Tonoto — proven working).
+    # Critical: do NOT set module_name. Frappe's get_desktop_icons() calls
+    # has_permission("Module Def", module_name) — and since "SLV SOP Discovery"
+    # is not a real Module Def, that check fails and the icon is silently
+    # dropped from frappe.boot.desktop_icons. label IS the identifier.
     icon = frappe.new_doc("Desktop Icon")
     icon.label = name
     icon.icon_type = "Link"
@@ -157,11 +162,9 @@ def _ensure_desktop_icon() -> bool:
     icon.link_to = name
     icon.app = "office_customizations"
     icon.icon = "organization"
-    icon.color = "#8e44ad"
-    icon.idx = 50
+    icon.idx = 0
     icon.standard = 1
     icon.hidden = 0
-    icon.module_name = name
     icon.flags.ignore_links = True
     icon.insert(ignore_permissions=True)
 
