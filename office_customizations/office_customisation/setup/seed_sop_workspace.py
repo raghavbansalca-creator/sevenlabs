@@ -150,17 +150,21 @@ def _ensure_desktop_icon() -> bool:
         # Delete + recreate to avoid stale field issues
         frappe.delete_doc("Desktop Icon", name, force=True, ignore_permissions=True)
 
-    # Canonical pattern from frappe-learnings #15 (Cona / Tonoto — proven working).
-    # Critical: do NOT set module_name. Frappe's get_desktop_icons() calls
-    # has_permission("Module Def", module_name) — and since "SLV SOP Discovery"
-    # is not a real Module Def, that check fails and the icon is silently
-    # dropped from frappe.boot.desktop_icons. label IS the identifier.
+    # module_name MUST point to a real Module Def that's in the user's
+    # allowed modules (frappe.boot filters: module_name in user_allowed_modules
+    # AND module_name not in user_blocked_modules). Cona/Tonoto get away with
+    # leaving it unset because their workspace name == their Module Def name,
+    # so Frappe falls back to label. For us, workspace label "SLV SOP Discovery"
+    # is NOT a Module Def — our Module Def is "Office customisation". We must
+    # set module_name to that explicitly, otherwise the icon is silently
+    # dropped from frappe.boot.desktop_icons and the /desk tile never renders.
     icon = frappe.new_doc("Desktop Icon")
     icon.label = name
     icon.icon_type = "Link"
     icon.link_type = "Workspace Sidebar"
     icon.link_to = name
     icon.app = "office_customizations"
+    icon.module_name = "Office customisation"  # the real Module Def, NOT the workspace label
     icon.icon = "organization"
     icon.idx = 0
     icon.standard = 1
