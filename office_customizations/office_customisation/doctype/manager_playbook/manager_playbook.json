@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "PB-.####",
+ "creation": "2026-12-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "category",
+  "enabled",
+  "cb_1",
+  "keywords",
+  "task_type",
+  "project",
+  "sb_content",
+  "content",
+  "sb_rules",
+  "weight",
+  "review_required",
+  "cb_2",
+  "reviewer",
+  "sb_source",
+  "source",
+  "source_question",
+  "cb_3",
+  "approved_by",
+  "approved_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Kind of entry",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Priority\nHow we do it\nDefinition of done\nStandard answer\nTone example\nAlways ask me"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "In use",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "keywords",
+   "fieldtype": "Small Text",
+   "label": "Words that bring this entry up",
+   "description": "Separate with commas. A phrase counts when it appears in the task or the question, for example: GSTR-3B, tds return, bank reco."
+  },
+  {
+   "fieldname": "task_type",
+   "fieldtype": "Link",
+   "label": "Task type",
+   "options": "Task Type"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "sb_content",
+   "fieldtype": "Section Break",
+   "label": "What I want"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text",
+   "label": "Content",
+   "reqd": 1,
+   "description": "Write it the way you would say it to the team. For a checklist, one step per line."
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules",
+   "depends_on": "eval:in_list(['Priority','Definition of done'], doc.category)"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Int",
+   "label": "Priority weight",
+   "default": "0",
+   "depends_on": "eval:doc.category=='Priority'",
+   "description": "Higher comes first. Use 1 to 10."
+  },
+  {
+   "fieldname": "review_required",
+   "fieldtype": "Check",
+   "label": "Needs review before it is Completed",
+   "default": "1",
+   "depends_on": "eval:doc.category=='Definition of done'"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User",
+   "depends_on": "eval:doc.category=='Definition of done'",
+   "description": "Blank: the manager reviews."
+  },
+  {
+   "fieldname": "sb_source",
+   "fieldtype": "Section Break",
+   "label": "Where this came from",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Written by me\nSaved from my answer\nSuggested by the agent",
+   "default": "Written by me",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_question",
+   "fieldtype": "Link",
+   "label": "From question",
+   "options": "Manager Question",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved on",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Office customisation",
+ "name": "Manager Playbook",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "search_fields": "title,category",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

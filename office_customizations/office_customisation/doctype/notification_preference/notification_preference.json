@@ -12,6 +12,9 @@
   "primary_channel",
   "sb_telegram",
   "telegram_chat_id",
+  "telegram_link_code",
+  "telegram_link_code_expires",
+  "telegram_linked_on",
   "sb_quiet_hours",
   "override_quiet_hours",
   "quiet_hours_start",
@@ -71,6 +74,25 @@
    "fieldtype": "Data",
    "label": "Telegram Chat ID",
    "description": "User's Telegram chat ID (they must /start the notification bot first to get this)"
+  },
+  {
+   "fieldname": "telegram_link_code",
+   "fieldtype": "Data",
+   "label": "One-time link code",
+   "read_only": 1,
+   "description": "The person sends this code to the bot from their own Telegram. It works once."
+  },
+  {
+   "fieldname": "telegram_link_code_expires",
+   "fieldtype": "Datetime",
+   "label": "Code valid until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "telegram_linked_on",
+   "fieldtype": "Datetime",
+   "label": "Telegram linked on",
+   "read_only": 1
   },
   {
    "fieldname": "sb_quiet_hours",
@@ -133,7 +155,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-03-20 00:00:00.000000",
+ "modified": "2026-12-26 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Office customisation",
  "name": "Notification Preference",

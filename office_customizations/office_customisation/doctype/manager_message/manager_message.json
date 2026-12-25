@@ -1,0 +1,185 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2026-12-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "kind",
+  "status",
+  "reason",
+  "cb_1",
+  "source",
+  "model",
+  "task",
+  "sent_at",
+  "sb_text",
+  "text",
+  "buttons",
+  "sb_links",
+  "batch",
+  "initiated",
+  "expects",
+  "expects_open",
+  "cb_2",
+  "chat_id",
+  "tg_message_id",
+  "question",
+  "approval"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "To",
+   "options": "User",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Plan\nTask card\nFollow-up\nPrompt\nAnswer\nAcknowledgement\nNote\nApproval request\nDecision\nQuestion to manager\nReport\nInfo"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nQueued\nSent\nSkipped\nFailed",
+   "default": "Queued",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Data",
+   "label": "Why skipped or failed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Written by",
+   "options": "Rule\nAgent\nManager",
+   "default": "Rule"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Agent model"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "Task"
+  },
+  {
+   "fieldname": "sent_at",
+   "fieldtype": "Datetime",
+   "label": "Sent at"
+  },
+  {
+   "fieldname": "sb_text",
+   "fieldtype": "Section Break",
+   "label": "Message"
+  },
+  {
+   "fieldname": "text",
+   "fieldtype": "Text",
+   "label": "Text"
+  },
+  {
+   "fieldname": "buttons",
+   "fieldtype": "Code",
+   "label": "Buttons",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "sb_links",
+   "fieldtype": "Section Break",
+   "label": "Links",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "batch",
+   "fieldtype": "Data",
+   "label": "Batch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "initiated",
+   "fieldtype": "Check",
+   "label": "Started by the bot",
+   "default": "0"
+  },
+  {
+   "fieldname": "expects",
+   "fieldtype": "Select",
+   "label": "Reply expected",
+   "options": "\nBlocker\nMore time\nHours\nNote"
+  },
+  {
+   "fieldname": "expects_open",
+   "fieldtype": "Check",
+   "label": "Still waiting for the reply",
+   "default": "0"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chat_id",
+   "fieldtype": "Data",
+   "label": "Chat"
+  },
+  {
+   "fieldname": "tg_message_id",
+   "fieldtype": "Data",
+   "label": "Telegram message",
+   "search_index": 1
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Link",
+   "label": "Question",
+   "options": "Manager Question"
+  },
+  {
+   "fieldname": "approval",
+   "fieldtype": "Link",
+   "label": "Approval",
+   "options": "Manager Approval"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Office customisation",
+ "name": "Manager Message",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "export": 1,
+   "report": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

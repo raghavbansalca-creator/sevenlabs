@@ -1,0 +1,275 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_switches",
+  "enabled",
+  "agent_enabled",
+  "agent_messages_need_approval",
+  "silence_old_telegram_reminders",
+  "cb_switches",
+  "manager_user",
+  "manager_short_name",
+  "bot_name",
+  "sb_day",
+  "work_days",
+  "holiday_list",
+  "std_hours",
+  "cb_day",
+  "plan_time",
+  "followup_time",
+  "report_time",
+  "sb_limits",
+  "max_contacts_per_day",
+  "max_tasks_per_plan",
+  "stuck_after_days",
+  "cb_limits",
+  "approval_expiry_hours",
+  "link_code_valid_hours",
+  "sb_privacy",
+  "allow_client_names",
+  "sb_webhook",
+  "webhook_secret",
+  "webhook_url",
+  "sb_status",
+  "last_tick",
+  "last_agent_run",
+  "cb_status",
+  "last_agent_model",
+  "job_markers"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_switches",
+   "fieldtype": "Section Break",
+   "label": "Switches"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Manager bot on",
+   "default": "0",
+   "description": "On: the bot answers on Telegram and runs the timed jobs. Off: incoming messages are accepted and ignored."
+  },
+  {
+   "fieldname": "agent_enabled",
+   "fieldtype": "Check",
+   "label": "Accept input from my Claude agent",
+   "default": "0",
+   "description": "Off: the bot runs on its fixed rules only. The buttons keep working either way."
+  },
+  {
+   "fieldname": "agent_messages_need_approval",
+   "fieldtype": "Check",
+   "label": "Hold the agent's messages to staff until I approve",
+   "default": "1"
+  },
+  {
+   "fieldname": "silence_old_telegram_reminders",
+   "fieldtype": "Check",
+   "label": "Keep the older automatic reminders off Telegram for people on this bot",
+   "default": "1",
+   "description": "Those reminders still appear in the ERP bell."
+  },
+  {
+   "fieldname": "cb_switches",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager",
+   "options": "User",
+   "description": "Approvals, questions and the evening report go to this person."
+  },
+  {
+   "fieldname": "manager_short_name",
+   "fieldtype": "Data",
+   "label": "Manager's name in messages",
+   "default": "Raghav"
+  },
+  {
+   "fieldname": "bot_name",
+   "fieldtype": "Data",
+   "label": "Bot's name in messages",
+   "default": "Raghav's AI assistant"
+  },
+  {
+   "fieldname": "sb_day",
+   "fieldtype": "Section Break",
+   "label": "Working day"
+  },
+  {
+   "fieldname": "work_days",
+   "fieldtype": "Select",
+   "label": "Working days",
+   "options": "Monday to Friday\nMonday to Saturday\nEvery day",
+   "default": "Monday to Saturday"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday list",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "std_hours",
+   "fieldtype": "Float",
+   "label": "Standard hours a day",
+   "default": "8"
+  },
+  {
+   "fieldname": "cb_day",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan_time",
+   "fieldtype": "Time",
+   "label": "Morning plan at",
+   "default": "10:00:00"
+  },
+  {
+   "fieldname": "followup_time",
+   "fieldtype": "Time",
+   "label": "Follow-up at",
+   "default": "15:00:00"
+  },
+  {
+   "fieldname": "report_time",
+   "fieldtype": "Time",
+   "label": "Evening report at",
+   "default": "18:30:00"
+  },
+  {
+   "fieldname": "sb_limits",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "fieldname": "max_contacts_per_day",
+   "fieldtype": "Int",
+   "label": "Bot-started contacts per person per day",
+   "default": "6",
+   "description": "Replies to something the person just sent are not counted."
+  },
+  {
+   "fieldname": "max_tasks_per_plan",
+   "fieldtype": "Int",
+   "label": "Tasks shown in one plan",
+   "default": "10"
+  },
+  {
+   "fieldname": "stuck_after_days",
+   "fieldtype": "Int",
+   "label": "Chase a Working task after this many days without an update",
+   "default": "3"
+  },
+  {
+   "fieldname": "cb_limits",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_expiry_hours",
+   "fieldtype": "Int",
+   "label": "Approval requests expire after (hours)",
+   "default": "72"
+  },
+  {
+   "fieldname": "link_code_valid_hours",
+   "fieldtype": "Int",
+   "label": "Link codes are valid for (hours)",
+   "default": "48"
+  },
+  {
+   "fieldname": "sb_privacy",
+   "fieldtype": "Section Break",
+   "label": "Privacy"
+  },
+  {
+   "fieldname": "allow_client_names",
+   "fieldtype": "Check",
+   "label": "Client names may appear on Telegram and in what the agent reads",
+   "default": "0",
+   "description": "Off: customer and project names are replaced by their ERP codes. PAN, Aadhaar, GSTIN, bank details, passwords and OTPs are always masked."
+  },
+  {
+   "fieldname": "sb_webhook",
+   "fieldtype": "Section Break",
+   "label": "Telegram webhook"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook secret",
+   "description": "Generated here. Telegram sends it with every call."
+  },
+  {
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "last_tick",
+   "fieldtype": "Datetime",
+   "label": "Timed jobs last checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_agent_run",
+   "fieldtype": "Datetime",
+   "label": "Agent last ran",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_agent_model",
+   "fieldtype": "Data",
+   "label": "Agent model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "job_markers",
+   "fieldtype": "Small Text",
+   "label": "Job markers",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Office customisation",
+ "name": "SLV Manager Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

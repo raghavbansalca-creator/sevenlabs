@@ -26,6 +26,9 @@ fixtures = [
 # Auto-clear old notification logs (keep 90 days)
 default_log_clearing_doctypes = {
 	"Notification Log OC": 90,
+	"Telegram Update": 30,
+	"Manager Message": 180,
+	"Manager Audit Log": 365,
 }
 
 # Apps
@@ -175,6 +178,10 @@ after_migrate = [
 
 scheduler_events = {
 	"cron": {
+		# Manager bot: checks every 5 minutes whether the plan, follow-up or report is due
+		"*/5 * * * *": [
+			"office_customizations.office_customisation.manager.jobs.tick",
+		],
 		# Phase 2: Daily task follow-up at 9 AM
 		"0 9 * * *": [
 			"office_customizations.office_customisation.automation.task_followup.run",

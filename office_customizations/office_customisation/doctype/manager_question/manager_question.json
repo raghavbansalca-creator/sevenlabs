@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "autoname": "MQ-.#####",
+ "creation": "2026-12-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "user_full_name",
+  "kind",
+  "cb_1",
+  "status",
+  "task",
+  "sb_q",
+  "question",
+  "playbook_match",
+  "sb_a",
+  "suggested_answer",
+  "suggested_by_model",
+  "answer",
+  "cb_2",
+  "answered_by",
+  "answered_on",
+  "saved_to_playbook",
+  "manager_tg_message_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Asked by",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "user_full_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "user.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Question\nBlocker",
+   "default": "Question",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nAnswered\nClosed",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "Task",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb_q",
+   "fieldtype": "Section Break",
+   "label": "Question"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Text",
+   "label": "What they wrote",
+   "reqd": 1
+  },
+  {
+   "fieldname": "playbook_match",
+   "fieldtype": "Link",
+   "label": "Playbook entry offered",
+   "options": "Manager Playbook",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_a",
+   "fieldtype": "Section Break",
+   "label": "Answer"
+  },
+  {
+   "fieldname": "suggested_answer",
+   "fieldtype": "Text",
+   "label": "Answer drafted by the agent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggested_by_model",
+   "fieldtype": "Data",
+   "label": "Drafted by model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Text",
+   "label": "My answer"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "answered_by",
+   "fieldtype": "Link",
+   "label": "Answered by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answered_on",
+   "fieldtype": "Datetime",
+   "label": "Answered on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saved_to_playbook",
+   "fieldtype": "Link",
+   "label": "Saved to playbook as",
+   "options": "Manager Playbook",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manager_tg_message_id",
+   "fieldtype": "Data",
+   "label": "Telegram message",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Office customisation",
+ "name": "Manager Question",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

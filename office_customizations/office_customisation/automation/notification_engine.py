@@ -237,6 +237,11 @@ def _dispatch_to_user(
 	# Determine which channels to use
 	channels_to_send = _resolve_channels(channel, pref, settings)
 
+	# People on the manager bot get their Telegram messages from the bot alone.
+	# These older reminders then show in the ERP bell only, so nobody is told twice.
+	if "Telegram" in channels_to_send and _on_manager_bot(pref):
+		channels_to_send = ["ERPNext"]
+
 	for ch in channels_to_send:
 		# Check quiet hours for Telegram
 		if ch == "Telegram" and _is_quiet_hours(pref, settings):
@@ -428,6 +433,17 @@ def _get_settings():
 			level_2_delay_hours=48,
 			final_escalation_user=None,
 		)
+
+
+def _on_manager_bot(pref):
+	"""True when the manager bot is on, set to keep older reminders off Telegram, and this person is linked to it."""
+	try:
+		if not pref or not pref.telegram_chat_id:
+			return False
+		bot = frappe.db.get_singles_dict("SLV Manager Settings")
+		return bool(frappe.utils.cint(bot.get("enabled")) and frappe.utils.cint(bot.get("silence_old_telegram_reminders")))
+	except Exception:
+		return False
 
 
 def _get_user_preference(user):
